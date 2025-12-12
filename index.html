@@ -3,932 +3,999 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday, Faiza! - A Digital Gift</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>For My Faiza | Happy Birthday</title>
+    <meta name="description" content="A personalized digital gift celebrating Faiza's birthday and our relationship">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* ====================================================================
-           1. CSS Custom Properties, Global Styles, and Resets
-           ==================================================================== */
-        :root {
-            /* Color Palette */
-            --color-blush-pink: #FFE5E5;
-            --color-lavender: #E6E6FA;
-            --color-warm-white: #FFF9F0;
-            --color-gentle-gold: #FFD700;
-            --color-rose-gold: #B76E79;
-            --color-text-dark: #333;
-            
-            /* Typography */
-            --font-serif: 'Playfair Display', serif;
-            --font-sans: 'Poppins', sans-serif;
-            
-            /* Spacing & Design */
-            --spacing-xl: 80px;
-            --spacing-lg: 60px;
-            --spacing-md: 40px;
-            --border-radius-card: 20px;
-            --border-radius-circle: 50%;
-            --transition-duration: 0.8s;
-            --easing-smooth: cubic-bezier(0.4, 0.0, 0.2, 1);
-            --shadow-premium: 0 10px 40px rgba(0,0,0,0.1), 0 0 20px rgba(183, 110, 121, 0.1);
-        }
-
-        /* Global Reset */
-        *, *::before, *::after {
-            box-sizing: border-box;
+        /* ===== CSS RESET & BASE ===== */
+        * {
             margin: 0;
             padding: 0;
-            will-change: transform, opacity; /* Optimizing for GPU acceleration */
+            box-sizing: border-box;
         }
-
+        
+        :root {
+            /* Color Palette */
+            --color-blush: #FFE5E5;
+            --color-lavender: #E6E6FA;
+            --color-white: #FFF9F0;
+            --color-gold: #FFD700;
+            --color-rose-gold: #B76E79;
+            --color-dark: #5D4E6D;
+            
+            /* Spacing System */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 32px;
+            --space-lg: 64px;
+            --space-xl: 120px;
+            
+            /* Animation Timing */
+            --easing: cubic-bezier(0.4, 0.0, 0.2, 1);
+            --transition-fast: 0.3s var(--easing);
+            --transition-medium: 0.6s var(--easing);
+            --transition-slow: 1.2s var(--easing);
+            
+            /* Typography */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+            
+            /* Border Radius */
+            --radius-card: 20px;
+            --radius-circle: 50%;
+            
+            /* Shadows */
+            --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 15px 50px rgba(0, 0, 0, 0.15);
+            --shadow-heavy: 0 20px 60px rgba(0, 0, 0, 0.2);
+            
+            /* Z-index layers */
+            --z-below: -1;
+            --z-base: 1;
+            --z-above: 10;
+            --z-overlay: 100;
+            --z-modal: 1000;
+        }
+        
         html {
+            font-size: 16px;
             scroll-behavior: smooth;
         }
-
+        
         body {
-            font-family: var(--font-sans);
-            color: var(--color-text-dark);
-            background: linear-gradient(135deg, var(--color-warm-white) 0%, var(--color-blush-pink) 100%);
+            font-family: var(--font-body);
+            background-color: var(--color-white);
+            color: var(--color-dark);
             line-height: 1.6;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
-
-        /* Typography */
-        h1, h2, h3 {
-            font-family: var(--font-serif);
-            color: var(--color-rose-gold);
+        
+        /* ===== UTILITY CLASSES ===== */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+        
+        .text-center {
             text-align: center;
         }
-        h1 { font-size: 3.5rem; }
-        h2 { font-size: 2.5rem; margin-bottom: var(--spacing-md); }
-        p { font-size: 1.1rem; }
-
-        /* General Section Layout */
-        .section {
-            min-height: 100vh;
-            padding: var(--spacing-xl) var(--spacing-md);
+        
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity var(--transition-medium), transform var(--transition-medium);
+        }
+        
+        .fade-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* ===== LOADING SCREEN ===== */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--color-blush), var(--color-lavender));
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            position: relative;
-            opacity: 0; /* Hidden by default for fade-up animation */
-            transition: opacity 1.2s var(--easing-smooth), transform 1.2s var(--easing-smooth);
+            z-index: var(--z-modal);
+            transition: opacity var(--transition-slow);
         }
-        .section.is-visible {
-            opacity: 1;
-            transform: translateY(0);
+        
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--radius-circle);
+            border-top-color: var(--color-rose-gold);
+            animation: spin 1s var(--easing) infinite;
+            margin-bottom: var(--space-lg);
         }
-        .section.parallax-bg {
-            background-size: cover;
-            background-position: center center;
-            background-attachment: fixed; /* For true parallax effect */
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
-
-        /* Utility Classes */
-        .text-center { text-align: center; }
-        .mx-auto { margin-left: auto; margin-right: auto; }
-        .hidden { display: none !important; }
-
-        /* ====================================================================
-           2. Lock Screen (Layer 1)
-           ==================================================================== */
+        
+        /* ===== LOCK SCREEN ===== */
         #lock-screen {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(45deg, var(--color-lavender), var(--color-blush-pink));
-            z-index: 1000;
+            background: linear-gradient(135deg, var(--color-blush) 0%, var(--color-lavender) 100%);
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            text-align: center;
-            transition: transform 1.5s var(--easing-smooth), opacity 1.5s var(--easing-smooth);
-            opacity: 1;
-            transform: scale(1);
+            z-index: var(--z-overlay);
+            transition: opacity var(--transition-slow), transform var(--transition-slow);
+            padding: var(--space-md);
         }
-
-        .lock-content {
-            padding: var(--spacing-lg);
-            background-color: var(--color-warm-white);
-            border-radius: var(--border-radius-card);
-            box-shadow: var(--shadow-premium);
-            max-width: 400px;
-            width: 90%;
-            animation: fadeIn 1s var(--easing-smooth);
-        }
-
-        #lock-input {
-            padding: 15px 20px;
-            margin: 20px 0;
-            border: 2px solid var(--color-rose-gold);
-            border-radius: 10px;
+        
+        .lock-screen-content {
+            max-width: 500px;
             width: 100%;
-            font-size: 1.2rem;
             text-align: center;
-            transition: border-color 0.3s;
+            padding: var(--space-xl);
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-heavy);
+            backdrop-filter: blur(10px);
         }
-        #lock-input:focus {
-            outline: none;
-            border-color: var(--color-gentle-gold);
+        
+        .lock-screen-logo {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--color-rose-gold);
+            margin-bottom: var(--space-sm);
         }
-
-        #lock-button {
-            background-color: var(--color-rose-gold);
-            color: var(--color-warm-white);
-            border: none;
-            padding: 15px 30px;
-            border-radius: 10px;
+        
+        .lock-screen-subtitle {
             font-size: 1.2rem;
-            cursor: pointer;
-            transition: background-color 0.3s, transform 0.3s;
-        }
-        #lock-button:hover {
-            background-color: #A05F6A;
-            transform: scale(1.05);
-        }
-
-        #lock-error {
-            color: #D9534F;
-            margin-top: 15px;
-            font-weight: 600;
-            opacity: 0;
-            transition: opacity 0.5s;
-        }
-        #lock-error.show {
-            opacity: 1;
-        }
-
-        /* Lock Screen Unlock Animation */
-        #lock-screen.unlocked {
-            transform: scale(1.2) translateY(-100vh);
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        /* ====================================================================
-           3. Welcome Scene (Layer 2)
-           ==================================================================== */
-        #welcome-scene {
-            min-height: 100vh;
-            background: url('https://i.postimg.cc/mg4CzVxx/Whats-App-Image-2025-12-06-at-10-31-07-PM-(3).jpg') center center/cover no-repeat;
-            background-attachment: fixed;
-            color: var(--color-warm-white);
-            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
-            padding-top: 20vh; /* Adjust for better center on hero */
+            color: var(--color-dark);
+            margin-bottom: var(--space-lg);
+            opacity: 0.8;
         }
         
-        #welcome-scene .content-box {
-            background: rgba(255, 255, 255, 0.15); /* Soft glass effect */
-            backdrop-filter: blur(8px);
-            padding: var(--spacing-lg);
-            border-radius: var(--border-radius-card);
-            max-width: 800px;
-            width: 90%;
-            box-shadow: var(--shadow-premium);
-        }
-
-        #welcome-scene h1 {
-            color: var(--color-gentle-gold);
-            font-size: clamp(2.5rem, 6vw, 5rem);
+        .date-input-container {
+            margin-bottom: var(--space-lg);
         }
         
-        #welcome-message {
-            margin-top: var(--spacing-md);
-            min-height: 150px; /* Reserve space for typewriter */
-            font-size: clamp(1.1rem, 2vw, 1.4rem);
-            color: var(--color-warm-white);
-            white-space: pre-wrap; /* Essential for preserving custom line breaks */
-            overflow: hidden; /* Hide full text for typewriter effect */
-            border-right: 2px solid var(--color-gentle-gold); /* Cursor effect */
-            animation: blink-caret 0.75s step-end infinite;
+        .date-input-label {
+            display: block;
+            font-size: 1rem;
+            margin-bottom: var(--space-xs);
+            color: var(--color-dark);
             text-align: left;
         }
         
-        #welcome-message.finished-typing {
-             border-right: none;
-        }
-
-        /* ====================================================================
-           4. Memory Gallery (Layer 3)
-           ==================================================================== */
-        #memory-gallery {
-            background-color: var(--color-warm-white);
-            padding-bottom: var(--spacing-xl);
+        .date-input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.2rem;
+            font-family: var(--font-body);
+            border: 2px solid rgba(183, 110, 121, 0.2);
+            border-radius: 12px;
+            background-color: white;
+            transition: all var(--transition-fast);
+            text-align: center;
+            letter-spacing: 1px;
         }
         
-        .gallery-grid {
+        .date-input:focus {
+            outline: none;
+            border-color: var(--color-rose-gold);
+            box-shadow: 0 0 0 3px rgba(183, 110, 121, 0.1);
+        }
+        
+        .unlock-button {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--color-rose-gold), #a55a6a);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            box-shadow: 0 5px 20px rgba(183, 110, 121, 0.3);
+        }
+        
+        .unlock-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(183, 110, 121, 0.4);
+        }
+        
+        .unlock-button:active {
+            transform: translateY(0);
+        }
+        
+        .error-message {
+            margin-top: var(--space-sm);
+            color: #e74c3c;
+            font-size: 0.9rem;
+            min-height: 20px;
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+        
+        .error-message.show {
+            opacity: 1;
+        }
+        
+        .hint-text {
+            margin-top: var(--space-md);
+            font-size: 0.9rem;
+            color: rgba(93, 78, 109, 0.6);
+        }
+        
+        /* ===== MAIN CONTENT (hidden until unlocked) ===== */
+        #main-content {
+            opacity: 0;
+            transition: opacity var(--transition-medium);
+        }
+        
+        #main-content.show {
+            opacity: 1;
+        }
+        
+        /* ===== WELCOME SCENE ===== */
+        #welcome-scene {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--color-blush) 0%, var(--color-lavender) 100%);
+            position: relative;
+            overflow: hidden;
+            padding: var(--space-xl) 0;
+        }
+        
+        .welcome-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: var(--z-base);
+        }
+        
+        .welcome-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            color: var(--color-dark);
+            margin-bottom: var(--space-md);
+            line-height: 1.2;
+        }
+        
+        .welcome-title .highlight {
+            color: var(--color-rose-gold);
+            font-style: italic;
+        }
+        
+        .welcome-subtitle {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            color: var(--color-dark);
+            margin-bottom: var(--space-xl);
+            opacity: 0.8;
+            font-weight: 300;
+        }
+        
+        .typewriter-container {
+            max-width: 800px;
+            margin: 0 auto var(--space-xl);
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: var(--space-lg);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-soft);
+            text-align: left;
+        }
+        
+        .typewriter-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            min-height: 200px;
+            white-space: pre-wrap;
+            font-family: var(--font-body);
+        }
+        
+        .typewriter-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2rem;
+            background-color: var(--color-rose-gold);
+            animation: blink 1s infinite;
+            margin-left: 2px;
+            vertical-align: middle;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        .welcome-image {
+            max-width: 400px;
+            width: 90%;
+            margin: 0 auto;
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: transform var(--transition-medium), opacity var(--transition-medium);
+        }
+        
+        .welcome-image.loaded {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .welcome-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform var(--transition-slow);
+        }
+        
+        .welcome-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: var(--space-lg);
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--color-rose-gold);
+            font-size: 1.5rem;
+            animation: float 3s var(--easing) infinite;
+            z-index: var(--z-base);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+        
+        /* ===== MEMORY GALLERY ===== */
+        #memory-gallery {
+            padding: var(--space-xl) 0;
+            background-color: var(--color-white);
+            position: relative;
+        }
+        
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-align: center;
+            margin-bottom: var(--space-xl);
+            color: var(--color-dark);
+        }
+        
+        .section-title .accent {
+            color: var(--color-rose-gold);
+            font-style: italic;
+        }
+        
+        .gallery-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-            max-width: 1200px;
-            margin-top: var(--spacing-lg);
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--space-md);
+            max-width: 1400px;
+            margin: 0 auto;
         }
         
         .gallery-item {
             position: relative;
+            border-radius: var(--radius-card);
             overflow: hidden;
-            border-radius: var(--border-radius-card);
-            box-shadow: var(--shadow-premium);
-            cursor: pointer;
-            transition: transform 0.6s var(--easing-smooth), box-shadow 0.6s var(--easing-smooth);
+            box-shadow: var(--shadow-soft);
+            transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+            aspect-ratio: 4/3;
+            background-color: var(--color-blush);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .gallery-item.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
         
         .gallery-item:hover {
-            transform: scale(1.03) translateY(-5px);
-            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-medium);
+            z-index: var(--z-above);
         }
         
         .gallery-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            display: block;
-            transition: transform 3s ease-out; /* For slight hover zoom/Ken Burns */
+            transition: transform var(--transition-slow);
+            will-change: transform;
         }
         
-        /* Ken Burns on Hover (Micro-interaction) */
         .gallery-item:hover img {
-             transform: scale(1.05);
+            transform: scale(1.05);
         }
-
-        /* ====================================================================
-           5. Slideshow (Layer 4) - Ken Burns Effect
-           ==================================================================== */
-        #slideshow-section {
-            background-color: var(--color-lavender);
-            min-height: 80vh;
+        
+        /* ===== ANIMATED SLIDESHOW ===== */
+        #animated-slideshow {
+            padding: var(--space-xl) 0;
+            background: linear-gradient(135deg, var(--color-lavender) 0%, var(--color-blush) 100%);
+            position: relative;
             overflow: hidden;
         }
         
         .slideshow-container {
+            max-width: 1200px;
+            height: 600px;
+            margin: 0 auto;
             position: relative;
-            width: 100%;
-            max-width: 1000px;
-            height: 60vh;
-            border-radius: var(--border-radius-card);
-            box-shadow: var(--shadow-premium);
+            border-radius: var(--radius-card);
             overflow: hidden;
-            margin-top: var(--spacing-md);
+            box-shadow: var(--shadow-heavy);
         }
         
-        .slide {
+        .slideshow-slide {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             opacity: 0;
-            transition: opacity 1.5s var(--easing-smooth);
+            transition: opacity var(--transition-medium);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         
-        .slide.active {
+        .slideshow-slide.active {
             opacity: 1;
-            z-index: 10;
         }
         
-        .slide img {
+        .slideshow-slide img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transform: scale(1.1); /* Initial scale for Ken Burns */
-            animation: kenBurns 20s linear infinite;
+            animation: kenBurns 20s var(--easing) infinite;
         }
         
         @keyframes kenBurns {
-            0% { transform: scale(1.1) translate(0, 0); }
-            50% { transform: scale(1.25) translate(5%, 5%); }
-            100% { transform: scale(1.1) translate(0, 0); }
+            0% { transform: scale(1) translate(0, 0); }
+            50% { transform: scale(1.1) translate(2%, 2%); }
+            100% { transform: scale(1) translate(0, 0); }
         }
-
-        /* ====================================================================
-           6. Interactive Layer (Layer 5) - Floating Hearts
-           ==================================================================== */
+        
+        .slideshow-controls {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-sm);
+            margin-top: var(--space-lg);
+        }
+        
+        .slideshow-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: var(--radius-circle);
+            background-color: rgba(183, 110, 121, 0.3);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .slideshow-dot.active {
+            background-color: var(--color-rose-gold);
+            transform: scale(1.2);
+        }
+        
+        /* ===== INTERACTIVE LAYER ===== */
         #interactive-layer {
+            padding: var(--space-xl) 0;
+            background-color: var(--color-white);
+            min-height: 500px;
+            position: relative;
             overflow: hidden;
         }
-
-        .heart-container {
+        
+        .interactive-title {
+            text-align: center;
+            margin-bottom: var(--space-lg);
+            font-family: var(--font-heading);
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            color: var(--color-dark);
+        }
+        
+        .interactive-subtitle {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto var(--space-xl);
+            color: rgba(93, 78, 109, 0.7);
+            font-size: 1.1rem;
+        }
+        
+        #particles-canvas {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            pointer-events: none; /* Allows clicks to pass through to the button */
+            pointer-events: none;
+            z-index: var(--z-below);
         }
         
         .floating-heart {
             position: absolute;
+            font-size: 2rem;
             color: var(--color-rose-gold);
-            font-size: 2.5rem;
             cursor: pointer;
+            user-select: none;
+            z-index: var(--z-base);
+            transition: transform var(--transition-fast);
             pointer-events: auto;
-            transform: translateY(0);
-            opacity: 1;
-            transition: transform 0.1s;
-            animation: float 15s ease-in-out infinite;
         }
         
-        @keyframes float {
-            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
-            50% { transform: translateY(-20px) rotate(3deg); opacity: 1; }
-            100% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
-        }
-
-        /* Heart Pop Animation */
-        .floating-heart.pop {
-            animation: popOut 0.3s forwards;
-        }
-        @keyframes popOut {
-            0% { transform: scale(1); opacity: 1; }
-            100% { transform: scale(2.5) translateY(-50px); opacity: 0; }
+        .floating-heart:hover {
+            transform: scale(1.2);
         }
         
-        /* Secret Trigger Button */
-        #secret-trigger-button {
-            background-color: var(--color-rose-gold);
-            color: var(--color-warm-white);
-            padding: 15px 30px;
-            border-radius: var(--border-radius-card);
-            box-shadow: var(--shadow-premium);
-            cursor: pointer;
-            z-index: 20;
-            font-size: 1.2rem;
-            transition: background-color 0.3s;
-            position: relative; /* To contain heart particles */
-        }
-        #secret-trigger-button:active {
-            transform: scale(0.98);
-        }
-
-        /* ====================================================================
-           7. Grand Finale (Layer 6)
-           ==================================================================== */
+        /* ===== GRAND FINALE ===== */
         #grand-finale {
             min-height: 100vh;
-            background: linear-gradient(to bottom, var(--color-blush-pink), var(--color-lavender));
-            color: var(--color-rose-gold);
-        }
-        
-        .finale-image-container {
-            width: clamp(250px, 80vw, 500px);
-            height: clamp(250px, 80vw, 500px);
-            margin: var(--spacing-lg) auto;
-            border-radius: var(--border-radius-circle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #5D4E6D 0%, #3a2f45 100%);
+            position: relative;
             overflow: hidden;
-            border: 10px solid var(--color-gentle-gold);
-            box-shadow: 0 0 50px var(--color-gentle-gold);
-            transition: transform 1.5s var(--easing-smooth);
-        }
-
-        .finale-image-container.animate {
-            animation: pulseGlow 4s infinite alternate, zoomIn 1.5s var(--easing-smooth) forwards;
+            padding: var(--space-xl) 0;
         }
         
-        .finale-image-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+        .finale-content {
+            max-width: 1000px;
+            text-align: center;
+            position: relative;
+            z-index: var(--z-base);
+            padding: var(--space-xl);
         }
         
-        @keyframes pulseGlow {
-            0% { box-shadow: 0 0 50px var(--color-gentle-gold); }
-            100% { box-shadow: 0 0 70px var(--color-gentle-gold), 0 0 10px var(--color-rose-gold); }
+        .finale-title {
+            font-family: var(--font-heading);
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            color: white;
+            margin-bottom: var(--space-md);
+            line-height: 1.1;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
         }
-
-        @keyframes zoomIn {
-            0% { transform: scale(0.8) rotate(-5deg); opacity: 0; }
-            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        
+        .finale-title .name {
+            color: var(--color-gold);
+            display: block;
+            font-style: italic;
         }
-
-        /* Birthday Countdown/Date */
-        #birthday-date {
-            color: var(--color-rose-gold);
-            font-family: var(--font-serif);
-            font-size: clamp(1.5rem, 4vw, 2.5rem);
-            margin-top: var(--spacing-md);
+        
+        .finale-subtitle {
+            font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+            color: var(--color-blush);
+            margin-bottom: var(--space-xl);
+            font-weight: 300;
+        }
+        
+        .finale-image {
+            max-width: 500px;
+            width: 90%;
+            margin: 0 auto var(--space-xl);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            box-shadow: var(--shadow-heavy);
+            transform: scale(0.9);
             opacity: 0;
-            transition: opacity 1s 1s;
+            transition: transform var(--transition-slow), opacity var(--transition-slow);
         }
-
-        /* ====================================================================
-           8. Secret Message Layer (Layer 7)
-           ==================================================================== */
-        #secret-message-layer {
+        
+        .finale-image.active {
+            transform: scale(1);
+            opacity: 1;
+        }
+        
+        .finale-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .secret-hint {
+            margin-top: var(--space-xl);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 2s var(--easing);
+        }
+        
+        .secret-hint.show {
+            opacity: 1;
+        }
+        
+        /* ===== SECRET MESSAGE ===== */
+        #secret-message {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.9);
-            z-index: 2000;
+            background: rgba(93, 78, 109, 0.95);
             display: flex;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
+            z-index: var(--z-modal);
             opacity: 0;
-            pointer-events: none; /* Crucial for hiding interaction */
-            transition: opacity 1s var(--easing-smooth);
+            pointer-events: none;
+            transition: opacity var(--transition-medium);
+            padding: var(--space-md);
         }
         
-        #secret-message-layer.revealed {
+        #secret-message.show {
             opacity: 1;
-            pointer-events: auto;
+            pointer-events: all;
         }
-
+        
         .secret-content {
-            background-color: var(--color-warm-white);
-            color: var(--color-text-dark);
-            padding: var(--spacing-lg);
-            border-radius: var(--border-radius-card);
-            max-width: 90%;
-            max-height: 90vh;
+            max-width: 800px;
+            max-height: 80vh;
+            background-color: var(--color-white);
+            border-radius: var(--radius-card);
+            padding: var(--space-xl);
+            box-shadow: var(--shadow-heavy);
             overflow-y: auto;
-            box-shadow: var(--shadow-premium);
-            transform: scale(0.9);
-            opacity: 0;
-            transition: transform 1s var(--easing-smooth) 0.5s, opacity 1s var(--easing-smooth) 0.5s;
+            position: relative;
+            transform: translateY(30px);
+            transition: transform var(--transition-medium);
         }
         
-        #secret-message-layer.revealed .secret-content {
-            transform: scale(1);
-            opacity: 1;
+        #secret-message.show .secret-content {
+            transform: translateY(0);
         }
-
-        .secret-content h2 {
+        
+        .secret-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-sm);
+            border-bottom: 1px solid rgba(183, 110, 121, 0.2);
+        }
+        
+        .secret-title {
+            font-family: var(--font-heading);
+            font-size: 2rem;
             color: var(--color-rose-gold);
-            margin-bottom: var(--spacing-md);
         }
-
-        .secret-content p {
-            white-space: pre-wrap;
-            font-size: 1.1rem;
-            text-align: left;
-        }
-
+        
         .close-secret {
-            background: var(--color-rose-gold);
-            color: var(--color-warm-white);
+            background: none;
             border: none;
-            padding: 10px 20px;
-            margin-top: 20px;
-            border-radius: 10px;
+            font-size: 1.5rem;
+            color: var(--color-dark);
             cursor: pointer;
-            transition: background 0.3s;
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-circle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color var(--transition-fast);
         }
-
-        /* ====================================================================
-           9. Custom Animations & Accessibility
-           ==================================================================== */
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+        
+        .close-secret:hover {
+            background-color: rgba(183, 110, 121, 0.1);
         }
-
-        /* Typewriter Cursor */
-        @keyframes blink-caret {
-            from, to { border-color: transparent }
-            50% { border-color: var(--color-gentle-gold); }
+        
+        .secret-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            font-family: var(--font-body);
         }
-
-        /* Fade-up animation for Intersection Observer */
-        .section:not(.is-visible) {
-            transform: translateY(50px);
+        
+        /* ===== FOOTER ===== */
+        footer {
+            padding: var(--space-lg) 0;
+            background-color: var(--color-dark);
+            color: white;
+            text-align: center;
         }
-
-        /* Reduced Motion Accessibility */
-        @media (prefers-reduced-motion: reduce) {
-            .section, #lock-screen, .slide, .finale-image-container, .secret-content {
-                transition-duration: 0.001s !important;
-                animation: none !important;
+        
+        .footer-text {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: var(--space-sm);
+        }
+        
+        .footer-heart {
+            color: var(--color-rose-gold);
+            margin: 0 5px;
+        }
+        
+        /* ===== RESPONSIVE STYLES ===== */
+        @media (max-width: 1023px) {
+            :root {
+                --space-xl: 80px;
+                --space-lg: 48px;
             }
-            body {
-                scroll-behavior: auto;
-            }
-            .floating-heart {
-                display: none; /* Hide complex physics-based particles */
-            }
-        }
-
-        /* ====================================================================
-           10. Mobile & Responsive Design
-           ==================================================================== */
-        @media (max-width: 767px) {
-            h1 { font-size: 2.5rem; }
-            h2 { font-size: 2rem; }
-            p { font-size: 1rem; }
             
-            .section {
-                padding: var(--spacing-lg) 20px;
-            }
-
-            .gallery-grid {
-                grid-template-columns: 1fr; /* Single column on mobile */
-            }
-
             .slideshow-container {
-                height: 40vh;
-            }
-
-            /* Disable fixed background attachment on mobile for better performance */
-            #welcome-scene {
-                background-attachment: scroll; 
+                height: 500px;
             }
             
-            #welcome-scene .content-box {
-                padding: var(--spacing-md);
-            }
-            
-            .finale-image-container {
-                width: 70vw;
-                height: 70vw;
+            .gallery-container {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             }
         }
-
-        @media (min-width: 768px) and (max-width: 1023px) {
-            .gallery-grid {
-                grid-template-columns: repeat(2, 1fr);
+        
+        @media (max-width: 767px) {
+            :root {
+                --space-xl: 60px;
+                --space-lg: 40px;
+                --space-md: 24px;
+            }
+            
+            .lock-screen-content {
+                padding: var(--space-lg);
+            }
+            
+            .typewriter-container {
+                padding: var(--space-md);
+            }
+            
+            .slideshow-container {
+                height: 400px;
+            }
+            
+            .gallery-container {
+                grid-template-columns: 1fr;
+                gap: var(--space-sm);
+            }
+            
+            .finale-content {
+                padding: var(--space-md);
+            }
+            
+            .secret-content {
+                padding: var(--space-lg);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .welcome-title {
+                font-size: 2.2rem;
+            }
+            
+            .typewriter-text {
+                font-size: 1rem;
+            }
+            
+            .finale-title {
+                font-size: 2.5rem;
+            }
+            
+            .slideshow-container {
+                height: 300px;
+            }
+        }
+        
+        /* Reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .typewriter-cursor {
+                animation: none;
+                opacity: 1;
+            }
+            
+            .slideshow-slide img {
+                animation: none;
+            }
+            
+            .scroll-indicator {
+                animation: none;
             }
         }
     </style>
 </head>
 <body>
-
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-spinner"></div>
+        <p>Loading our special celebration...</p>
+    </div>
+    
+    <!-- Lock Screen -->
     <div id="lock-screen">
-        <div class="lock-content">
-            <h2>Enter the Magic Key</h2>
-            <p>Our Special Date (DD-MM-YYYY)</p>
-            <input type="text" id="lock-input" placeholder="e.g., 09-11-2024" maxlength="10">
-            <button id="lock-button">Unlock Journey</button>
-            <p id="lock-error" aria-live="polite">Incorrect Date! Try our anniversary.</p>
+        <div class="lock-screen-content">
+            <div class="lock-screen-logo">For My Faiza ❤️</div>
+            <p class="lock-screen-subtitle">Enter our anniversary date to continue</p>
+            
+            <div class="date-input-container">
+                <label for="date-input" class="date-input-label">Our Anniversary (DD-MM-YYYY)</label>
+                <input type="text" id="date-input" class="date-input" placeholder="09-11-2024" maxlength="10">
+                <div id="error-message" class="error-message"></div>
+            </div>
+            
+            <button id="unlock-button" class="unlock-button">
+                <span>Unlock Our Memories</span>
+            </button>
+            
+            <p class="hint-text">Hint: The day our journey began (November 9th, 2024)</p>
         </div>
     </div>
-
-    <div id="main-content" class="hidden">
-
-        <section id="welcome-scene" class="section">
-            <div class="content-box">
-                <h1 id="welcome-title">Happy Birthday, Faiza!</h1>
-                <p id="welcome-message" class="text-center"></p>
+    
+    <!-- Main Content (hidden until unlocked) -->
+    <div id="main-content">
+        <!-- Welcome Scene -->
+        <section id="welcome-scene">
+            <div class="container">
+                <div class="welcome-content">
+                    <h1 class="welcome-title fade-up">Happy Birthday, <span class="highlight">My Love</span></h1>
+                    <p class="welcome-subtitle fade-up">For Faiza — my Jaan, my Lokkhi, my Golumolu</p>
+                    
+                    <div class="typewriter-container fade-up">
+                        <div id="typewriter-text" class="typewriter-text"></div>
+                        <span id="typewriter-cursor" class="typewriter-cursor"></span>
+                    </div>
+                    
+                    <div class="welcome-image">
+                        <img src="https://i.postimg.cc/mg4CzVxx/Whats-App-Image-2025-12-06-at-10-31-07-PM-(3).jpg" alt="Faiza - My beautiful love" loading="lazy">
+                    </div>
+                </div>
             </div>
+            
             <div class="scroll-indicator">
-                <p style="margin-top: 50px; color: var(--color-warm-white); opacity: 0.8;">Scroll to Continue the Journey ↓</p>
+                <i class="fas fa-chevron-down"></i>
             </div>
-        </section>
-
-        <section id="memory-gallery" class="section">
-            <div class="section-header mx-auto" style="max-width: 800px;">
-                <h2>Memories We Made</h2>
-                <p class="text-center" style="color: var(--color-text-dark);">Every single moment with you is a treasure. Look at these glimpses of our story.</p>
-            </div>
-            <div class="gallery-grid">
-                <div class="gallery-item">
-                    <img src="https://i.postimg.cc/Z0tYQfP8/Whats-App-Image-2025-12-06-at-10-31-09-PM-(3).jpg" alt="A special memory together">
-                </div>
-                <div class="gallery-item">
-                    <img src="https://i.postimg.cc/R0XF0Lmj/Whats-App-Image-2025-12-12-at-11-31-11-PM-(1).jpg" alt="Another cherished moment">
-                </div>
-                <div class="gallery-item">
-                    <img src="https://i.postimg.cc/rFrK94G8/Whats-App-Image-2025-12-12-at-11-31-11-PM-(2).jpg" alt="A beautiful shared experience">
-                </div>
-                <div class="gallery-item">
-                    <img src="https://i.postimg.cc/qRDz1XZx/Whats-App-Image-2025-12-12-at-11-31-11-PM.jpg" alt="Smiling together, happy times">
-                </div>
-                <div class="gallery-item">
-                    <img src="https://i.postimg.cc/JnpB9Wtq/Whats-App-Image-2025-12-12-at-11-31-12-PM-(1).jpg" alt="A quiet, intimate moment">
-                </div>
-                <div class="gallery-item">
-                    <img src="https://i.postimg.cc/mg4CzVxx/Whats-App-Image-2025-12-06-at-10-31-07-PM-(3).jpg" alt="The start of our journey">
-                </div>
-            </div>
-        </section>
-
-        <section id="slideshow-section" class="section">
-             <h2>Our Story in Motion</h2>
-             <div class="slideshow-container">
-                 </div>
         </section>
         
-        <section id="interactive-layer" class="section" style="min-height: 50vh;">
-            <h2>Just Click For Love!</h2>
-            <div id="heart-container" class="heart-container">
+        <!-- Memory Gallery -->
+        <section id="memory-gallery">
+            <div class="container">
+                <h2 class="section-title fade-up">Our <span class="accent">Beautiful Moments</span></h2>
+                
+                <div class="gallery-container">
+                    <!-- Gallery items will be populated by JavaScript -->
                 </div>
-            
-            <button id="secret-trigger-button" data-touch-time="0">
-                ❤️ Long Press this Heart to reveal a **Secret Message**! ❤️
-            </button>
-        </section>
-
-        <section id="grand-finale" class="section">
-            <h2 style="font-size: clamp(3rem, 10vw, 6rem); color: var(--color-rose-gold);">Shuva Jonmodin, amar rani!</h2>
-            
-            <div class="finale-image-container">
-                <img src="https://i.postimg.cc/R0XF0Lmj/Whats-App-Image-2025-12-12-at-11-31-11-PM-(1).jpg" alt="Faiza's best birthday photo" loading="lazy">
             </div>
-
-            <p id="birthday-date" class="mx-auto">**December 14th, 2025** - The Brightest Day.</p>
-            
-            <p style="margin-top: 40px; font-size: 1.5rem; color: var(--color-text-dark);">I love you more than words, **Lokkhi**.</p>
         </section>
-
-    </div> <div id="secret-message-layer">
-        <div class="secret-content">
-            <h2>The Unseen Message - Just For You, Faiza</h2>
-            <p id="full-message-content">
-</p>
-            <button class="close-secret">Close</button>
+        
+        <!-- Animated Slideshow -->
+        <section id="animated-slideshow">
+            <div class="container">
+                <h2 class="section-title fade-up">Our <span class="accent">Story in Motion</span></h2>
+                
+                <div class="slideshow-container">
+                    <!-- Slides will be populated by JavaScript -->
+                </div>
+                
+                <div class="slideshow-controls">
+                    <!-- Dots will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Interactive Layer -->
+        <section id="interactive-layer">
+            <div class="container">
+                <h2 class="interactive-title fade-up">For You, My Love</h2>
+                <p class="interactive-subtitle fade-up">Click on the floating hearts to spread love and joy on your special day</p>
+                
+                <canvas id="particles-canvas"></canvas>
+                <!-- Floating hearts will be generated by JavaScript -->
+            </div>
+        </section>
+        
+        <!-- Grand Finale -->
+        <section id="grand-finale">
+            <div class="finale-content">
+                <h1 class="finale-title fade-up">Happy Birthday<br><span class="name">Faiza!</span></h1>
+                <p class="finale-subtitle fade-up">My everything, my world, my forever love</p>
+                
+                <div class="finale-image">
+                    <img src="https://i.postimg.cc/rFrK94G8/Whats-App-Image-2025-12-12-at-11-31-11-PM-(2).jpg" alt="Faiza - My precious love" loading="lazy">
+                </div>
+                
+                <div class="secret-hint" id="secret-hint">
+                    <p>Psst... there's a hidden message just for you. Find the special heart and hold it for 3 seconds.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <p class="footer-text">Made with <span class="footer-heart">❤️</span> for Faiza's Birthday - December 14th</p>
+                <p class="footer-text">Celebrating our anniversary: November 9th, 2024</p>
+            </div>
+        </footer>
+        
+        <!-- Secret Message (hidden) -->
+        <div id="secret-message">
+            <div class="secret-content">
+                <div class="secret-header">
+                    <h2 class="secret-title">For My Faiza</h2>
+                    <button id="close-secret" class="close-secret" aria-label="Close secret message">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="secret-text" id="secret-text-content">
+                    <!-- Full Bengali message will be inserted here by JavaScript -->
+                </div>
+            </div>
         </div>
     </div>
 
-
     <script>
-        // ====================================================================
-        // 1. Configuration & Global Variables
-        // ====================================================================
-        const ANNIVERSARY_DATE = "09-11-2024";
-        const WELCOME_MESSAGE_TEXT = `Happy Birthday, my love Faizaaaaaaaaaaaaaaaaaaaaaaaaaaaa, Jaan, amar Lokkhi, amar Golumolu, amar Prithibi Happy Birthday!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Ajker ei shundor din ta shudhu tomar jonno. December 14th, ei din ta amar jibone shobcheye ujjol, shobcheye dami din. Ami shotti mon theke chaichi tomar ei bochor ta shanti, shofolota, ar shudhu anondo te bhora thakuk. 
+        // ===== GLOBAL VARIABLES =====
+        const PHOTOS = [
+            "https://i.postimg.cc/mg4CzVxx/Whats-App-Image-2025-12-06-at-10-31-07-PM-(3).jpg",
+            "https://i.postimg.cc/Z0tYQfP8/Whats-App-Image-2025-12-06-at-10-31-09-PM-(3).jpg",
+            "https://i.postimg.cc/R0XF0Lmj/Whats-App-Image-2025-12-12-at-11-31-11-PM-(1).jpg",
+            "https://i.postimg.cc/rFrK94G8/Whats-App-Image-2025-12-06-at-10-31-11-PM-(2).jpg",
+            "https://i.postimg.cc/qRDz1XZx/Whats-App-Image-2025-12-12-at-11-31-11-PM.jpg",
+            "https://i.postimg.cc/JnpB9Wtq/Whats-App-Image-2025-12-12-at-11-31-12-PM-(1).jpg"
+        ];
+        
+        const BENGALI_MESSAGE = `Happy Birthday, my love Faizaaaaaaaaaaaaaaaaaaaaaaaaaaaa, Jaan, amar Lokkhi, amar Golumolu, amar Prithibi Happy Birthday!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Ajker ei shundor din ta shudhu tomar jonno. December 14th, ei din ta amar jibone shobcheye ujjol, shobcheye dami din. Ami shotti mon theke chaichi tomar ei bochor ta shanti, shofolota, ar shudhu anondo te bhora thakuk. 
 
 Shono, Faizaaaaaaaaa, tumi amar chokhe koto ta opurbo, sheta shudhu ami jani. Tomar mukher oi hashi ta, oita amar jiboner shobcheye priyo gaaner tune er moto jaannn!!!!!! oita dekhe amar shob klanti dure chole jay. Tomar chokher moddhe je maya ache, sheta amar jiboner shobcheye boro shantiiii. Oigulo te ami takale, ami amar shob dukkho bhule jai. Tomar shorir er protita curve, protita bhaaj amar kache art motooo. Tumi Allahr toiri shobcheye perfect creation, amar Golumolu. Tomar oi haat duto, eto shanto, eto komol, ar tomar shundor kore shajano nails gulo... oigulo te ador korte amar khub bhalo laage. Tumi jano, amar jibone tomar jaiga ta koto ta special! 
 
 Amader shomporker protita somoy, Faiza, ami kokhono bhulbo na. Protita chotto paglami, protita ador, protita hashi amar jiboner shobcheye shotti somoy chilo. Tomake niye koto plan kortam, koto shopno dekhtam ei shob kichu amar kache ekhono shotti. Ami mon theke bolchi, ami tomake onkkkk bhalobashiiiiiiiiiiiiiiiiiiiiiiiiiii, tomar jibone jeno kono din ar kono chapa koshto na ashe, tomar shob shopno pura hok, ar tumi shudhu khushi te thako. Bhalo theko, amar jaan. Shuva Jonmodin, amar rani. and again happiest birthday amrrr lokkhiiiiiiiiiiiiiiiiiiiiiiiii`;
-
-        const PHOTO_URLS = [
-            'https://i.postimg.cc/mg4CzVxx/Whats-App-Image-2025-12-06-at-10-31-07-PM-(3).jpg',
-            'https://i.postimg.cc/Z0tYQfP8/Whats-App-Image-2025-12-06-at-10-31-09-PM-(3).jpg',
-            'https://i.postimg.cc/R0XF0Lmj/Whats-App-Image-2025-12-12-at-11-31-11-PM-(1).jpg',
-            'https://i.postimg.cc/rFrK94G8/Whats-App-Image-2025-12-12-at-11-31-11-PM-(2).jpg',
-            'https://i.postimg.cc/qRDz1XZx/Whats-App-Image-2025-12-12-at-11-31-11-PM.jpg',
-            'https://i.postimg.cc/JnpB9Wtq/Whats-App-Image-2025-12-12-at-11-31-12-PM-(1).jpg'
-        ];
         
-        // DOM Elements
+        const WELCOME_MESSAGE = "My dearest Faiza, on this special day, I want you to know how much you mean to me. You are my everything, my light, my joy. Every moment with you is a treasure I hold close to my heart. Today, on your birthday, I celebrate you and the incredible person you are. May this year bring you all the happiness, success, and love you deserve. I love you more than words can express. Happy Birthday, my Jaan! ❤️";
+        
+        // ===== DOM ELEMENTS =====
+        const loadingScreen = document.getElementById('loading-screen');
         const lockScreen = document.getElementById('lock-screen');
-        const lockInput = document.getElementById('lock-input');
-        const lockButton = document.getElementById('lock-button');
-        const lockError = document.getElementById('lock-error');
         const mainContent = document.getElementById('main-content');
-        const welcomeMessage = document.getElementById('welcome-message');
+        const dateInput = document.getElementById('date-input');
+        const unlockButton = document.getElementById('unlock-button');
+        const errorMessage = document.getElementById('error-message');
+        const typewriterText = document.getElementById('typewriter-text');
+        const typewriterCursor = document.getElementById('typewriter-cursor');
+        const galleryContainer = document.querySelector('.gallery-container');
         const slideshowContainer = document.querySelector('.slideshow-container');
-        const secretTriggerButton = document.getElementById('secret-trigger-button');
-        const secretMessageLayer = document.getElementById('secret-message-layer');
-        const closeSecretButton = document.querySelector('.close-secret');
-        const finaleImage = document.querySelector('.finale-image-container');
-        const birthdayDate = document.getElementById('birthday-date');
-
-
-        // ====================================================================
-        // 2. Lock Screen Functionality
-        // ====================================================================
-
-        /**
-         * Validates the date input against the anniversary date.
-         * Accepts DD-MM-YYYY, D-M-YYYY, DD/MM/YYYY, D/M/YYYY
-         */
-        function validateLock(input) {
-            const cleanInput = input.replace(/[^0-9]/g, '-').trim(); // Convert / to -
-            
-            // Normalize to 09-11-2024
-            const formats = [
-                '09-11-2024',
-                '9-11-2024',
-                '09/11/2024',
-                '9/11/2024'
-            ];
-            
-            return formats.some(f => {
-                const normalizedF = f.replace(/[^0-9]/g, '-');
-                return normalizedF === cleanInput;
-            });
-        }
-
-        function unlockWebsite() {
-            if (validateLock(lockInput.value)) {
-                // 1. Hide Lock Screen with cinematic zoom-out/translate
-                lockScreen.classList.add('unlocked');
-                
-                // 2. Show main content after transition starts
-                setTimeout(() => {
-                    lockScreen.style.display = 'none';
-                    mainContent.classList.remove('hidden');
-                    document.body.style.overflow = 'auto'; // Re-enable scrolling
-                    
-                    // 3. Start page-specific animations
-                    initPageAnimations();
-
-                }, 1000); // Wait for unlock animation
-            } else {
-                // Error feedback
-                lockError.classList.add('show');
-                lockInput.classList.add('error');
-                setTimeout(() => {
-                    lockError.classList.remove('show');
-                    lockInput.classList.remove('error');
-                }, 3000);
-            }
-        }
-
-        lockButton.addEventListener('click', unlockWebsite);
-        lockInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                unlockWebsite();
-            }
-        });
-
-        // ====================================================================
-        // 3. Core Page Animations & Interactivity
-        // ====================================================================
-
-        function initPageAnimations() {
-            // A. Typewriter Effect
-            const fullText = WELCOME_MESSAGE_TEXT;
-            let i = 0;
-            const speed = 30; // Typing speed in ms (adjust for pace)
-
-            function typeWriter() {
-                if (i < fullText.length) {
-                    welcomeMessage.textContent += fullText.charAt(i);
-                    i++;
-                    requestAnimationFrame(() => setTimeout(typeWriter, speed));
-                } else {
-                    welcomeMessage.classList.add('finished-typing');
-                }
-            }
-            
-            // Start the typewriter after a brief delay
-            setTimeout(typeWriter, 500);
-            
-            // B. Scroll-Triggered Fade-Up (Intersection Observer)
-            const sections = document.querySelectorAll('.section');
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.2 // Trigger when 20% of section is visible
-            };
-            
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target); // Stop observing once visible
-                        
-                        // Special triggers for finale animation
-                        if (entry.target.id === 'grand-finale') {
-                            finaleImage.classList.add('animate');
-                            birthdayDate.style.opacity = '1';
-                        }
-                    }
-                });
-            }, observerOptions);
-
-            sections.forEach(section => {
-                observer.observe(section);
-            });
-            
-            // C. Slideshow with Ken Burns
-            function createSlideshow() {
-                PHOTO_URLS.forEach((url, index) => {
-                    const slide = document.createElement('div');
-                    slide.classList.add('slide');
-                    if (index === 0) slide.classList.add('active');
-                    
-                    const img = document.createElement('img');
-                    img.src = url;
-                    img.alt = `Relationship Photo ${index + 1}`;
-                    img.loading = 'lazy';
-                    slide.appendChild(img);
-                    slideshowContainer.appendChild(slide);
-                });
-            }
-
-            let slideIndex = 0;
-            const slides = [];
-
-            function showSlides() {
-                if (slides.length === 0) return;
-
-                // Reset all slides
-                slides.forEach(slide => slide.classList.remove('active'));
-                
-                // Advance and loop
-                slideIndex++;
-                if (slideIndex >= slides.length) { slideIndex = 0; }
-                
-                // Show current slide
-                slides[slideIndex].classList.add('active');
-                
-                setTimeout(showSlides, 5000); // Change image every 5 seconds
-            }
-
-            createSlideshow();
-            document.querySelectorAll('.slide').forEach(slide => slides.push(slide));
-            showSlides(); // Initial call
-            
-            // D. Floating Hearts/Confetti
-            const heartContainer = document.getElementById('heart-container');
-            const heartIcon = '💖';
-            const numHearts = 15;
-
-            function createHeart() {
-                const heart = document.createElement('span');
-                heart.innerHTML = heartIcon;
-                heart.classList.add('floating-heart');
-                
-                // Randomize starting position and animation delay
-                const x = Math.random() * 100; // 0 to 100vw
-                const y = 80 + Math.random() * 20; // Start mostly off-screen bottom
-                const delay = Math.random() * 10;
-                const duration = 10 + Math.random() * 10;
-
-                heart.style.left = `${x}vw`;
-                heart.style.top = `${y}vh`;
-                heart.style.fontSize = `${2 + Math.random() * 1.5}rem`;
-                heart.style.animationDelay = `-${delay}s`;
-                heart.style.animationDuration = `${duration}s`;
-                
-                // Recreate heart after animation cycle
-                heart.addEventListener('animationiteration', () => {
-                    // Reset position when it finishes floating up (roughly)
-                    heart.style.left = `${Math.random() * 100}vw`;
-                    heart.style.animationDuration = `${10 + Math.random() * 10}s`;
-                    heart.style.animationDelay = '0s';
-                });
-                
-                // Click/Tap to Pop interaction
-                heart.addEventListener('click', (e) => {
-                    e.target.classList.add('pop');
-                    // Remove after pop animation
-                    setTimeout(() => e.target.remove(), 400); 
-                    // Create a new heart to maintain count
-                    heartContainer.appendChild(createHeart());
-                });
-
-                return heart;
-            }
-
-            for (let i = 0; i < numHearts; i++) {
-                heartContainer.appendChild(createHeart());
-            }
-
-            // E. Secret Message Reveal (Long Press Trigger)
-            const LONG_PRESS_THRESHOLD = 800; // ms
-
-            function handleSecretTouchStart() {
-                secretTriggerButton.dataset.touchTime = Date.now();
-                // Set a timeout to check if it qualifies as a long press
-                secretTriggerButton.timeout = setTimeout(showSecretMessage, LONG_PRESS_THRESHOLD);
-            }
-
-            function handleSecretTouchEnd() {
-                clearTimeout(secretTriggerButton.timeout);
-                const pressDuration = Date.now() - parseInt(secretTriggerButton.dataset.touchTime);
-
-                if (pressDuration < 200) { // Short click/tap
-                    // Optionally show a hint
-                    secretTriggerButton.textContent = "Hold Me Closer! Try a long press 💖";
-                    setTimeout(() => {
-                        secretTriggerButton.textContent = "❤️ Long Press this Heart to reveal a **Secret Message**! ❤️";
-                    }, 1500);
-                }
-            }
-
-            function showSecretMessage() {
-                // Populate the secret message content
-                document.getElementById('full-message-content').textContent = WELCOME_MESSAGE_TEXT;
-                
-                // Reveal the modal with the cinematic transition
-                secretMessageLayer.classList.add('revealed');
-                document.body.style.overflow = 'hidden';
-            }
-
-            function hideSecretMessage() {
-                 secretMessageLayer.classList.remove('revealed');
-                 document.body.style.overflow = 'auto';
-            }
-
-            secretTriggerButton.addEventListener('mousedown', handleSecretTouchStart);
-            secretTriggerButton.addEventListener('mouseup', handleSecretTouchEnd);
-            secretTriggerButton.addEventListener('mouseleave', handleSecretTouchEnd);
-            // Touch support for mobile
-            secretTriggerButton.addEventListener('touchstart', handleSecretTouchStart, { passive: true });
-            secretTriggerButton.addEventListener('touchend', handleSecretTouchEnd);
-
-            closeSecretButton.addEventListener('click', hideSecretMessage);
-        }
-
-        // ====================================================================
-        // 4. Initial Setup
-        // ====================================================================
-
-        // Initial setup: Lock scrolling until unlocked
-        document.body.style.overflow = 'hidden';
-        
-        // Populate the hero message container immediately to reserve space
-        welcomeMessage.textContent = ''; 
-
-    </script>
-</body>
-</html>
+        const slideshowControls = document.querySelector('.slideshow-controls');
+        const finaleImage = document.querySelector('.finale-image');
+        const secretHint = document.getElementById('secret-hint');
+        const secretMessage = document.getElementById('secret-message');
+        const secretTextContent = document.getElementById('secret-text-content');
+        const close
